@@ -82,6 +82,7 @@ Gunakan **hanya** warna pastel terkurasi berikut untuk folder, sampul set, dan k
 
 | Area | Lokasi File | Standar |
 | :--- | :--- | :--- |
+| **Routing & Vercel SPA** | `src/main.jsx`, `src/App.jsx`, `vercel.json` | Menggunakan `react-router-dom` (`/`, `/library`, `/sets/:setId`, `/editor`, `/editor/:cardId`, `/study`, `/study/:setId`, `/stats`) dengan rewrite SPA di `vercel.json`. |
 | **Penyimpanan Lokal** | `src/db/storage.js`, `src/db/seedData.js` | Semua folder, set, kartu, media gambar terkompresi, dan aktivitas disimpan di IndexedDB (`stepy-db`); backup via JSON Export/Import. |
 | **State Global** | `src/store/stepyContext.js`, `src/store/useStepyStore.jsx` | Context + hook dipisah agar sesuai aturan React Fast Refresh. |
 | **Rich Editor & Math** | `src/components/editor/*` | TipTap + `MathNode` (`mathNode.js` + `MathNodeView.jsx`) untuk KaTeX, upload gambar (picker/drag-drop/paste), `{{cloze}}`, dan source HTML `</>`. |

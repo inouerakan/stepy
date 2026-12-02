@@ -139,14 +139,14 @@ export function StatsView() {
         <div className="lg:col-span-6 space-y-4">
           {/* Language & TTS Preferences */}
           <div className="bg-surface rounded-3xl p-4 sm:p-5 border border-ink/10 shadow-2xs space-y-3.5">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-full bg-lavender flex items-center justify-center text-ink">
+                <span className="w-8 h-8 rounded-full bg-lavender flex items-center justify-center text-ink shrink-0">
                   <Globe className="w-4 h-4" />
                 </span>
                 <span className="text-xs sm:text-sm font-extrabold text-ink">{t.stats.languageSetting}</span>
               </div>
-              <div className="flex items-center gap-1 bg-canvas-soft p-1 rounded-full">
+              <div className="grid grid-cols-2 sm:flex items-center gap-1 bg-canvas-soft p-1 rounded-full w-full sm:w-auto">
                 {[
                   { id: 'id', label: 'Indonesia' },
                   { id: 'en', label: 'English' },
@@ -155,7 +155,7 @@ export function StatsView() {
                     key={opt.id}
                     type="button"
                     onClick={() => updatePrefs({ language: opt.id })}
-                    className={`px-3 py-1 rounded-full text-[11px] font-extrabold transition-colors cursor-pointer ${
+                    className={`px-3 py-1.5 sm:py-1 rounded-full text-[11px] font-extrabold transition-colors cursor-pointer ${
                       prefs.language === opt.id ? 'bg-ink text-white' : 'text-ink-muted'
                     }`}
                   >
@@ -165,9 +165,9 @@ export function StatsView() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-3 pt-2 border-t border-ink/8">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-ink/8">
               <div className="flex items-center gap-2.5">
-                <span className="w-8 h-8 rounded-full bg-mint flex items-center justify-center text-ink">
+                <span className="w-8 h-8 rounded-full bg-mint flex items-center justify-center text-ink shrink-0">
                   <Volume2 className="w-4 h-4" />
                 </span>
                 <span className="text-xs sm:text-sm font-extrabold text-ink">{t.stats.ttsSetting}</span>
@@ -175,7 +175,7 @@ export function StatsView() {
               <select
                 value={prefs.ttsLang}
                 onChange={(e) => updatePrefs({ ttsLang: e.target.value })}
-                className="rounded-full bg-canvas-soft px-3 py-1.5 text-[11px] font-extrabold text-ink outline-none"
+                className="w-full sm:w-auto rounded-full bg-canvas-soft px-3 py-2 sm:py-1.5 text-[11px] font-extrabold text-ink outline-none"
               >
                 <option value="id-ID">Bahasa Indonesia (id-ID)</option>
                 <option value="en-US">English US (en-US)</option>
@@ -192,23 +192,23 @@ export function StatsView() {
               <span className="text-[11px] font-bold text-ink/75">{t.stats.statusSaved}</span>
             </div>
 
-            <div className="flex flex-wrap gap-2 pt-0.5">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 pt-0.5">
               <button
                 type="button"
                 onClick={handleExport}
-                className="inline-flex items-center gap-1.5 rounded-full bg-ink text-white px-3.5 py-2 text-xs font-extrabold cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-ink text-white px-3 py-2.5 sm:py-2 text-[11px] sm:text-xs font-extrabold cursor-pointer min-w-0"
               >
-                <Download className="w-3.5 h-3.5" />
-                <span>{t.stats.exportJson}</span>
+                <Download className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">{t.stats.exportJson}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => importRef.current?.click()}
-                className="inline-flex items-center gap-1.5 rounded-full bg-surface text-ink px-3.5 py-2 text-xs font-extrabold border border-ink/10 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-surface text-ink px-3 py-2.5 sm:py-2 text-[11px] sm:text-xs font-extrabold border border-ink/10 cursor-pointer min-w-0"
               >
-                <Upload className="w-3.5 h-3.5" />
-                <span>{t.stats.importJson}</span>
+                <Upload className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">{t.stats.importJson}</span>
               </button>
               <input
                 ref={importRef}
@@ -221,10 +221,10 @@ export function StatsView() {
               <button
                 type="button"
                 onClick={handleRestoreStarter}
-                className="inline-flex items-center gap-1.5 rounded-full bg-white/75 text-ink px-3.5 py-2 text-xs font-extrabold border border-ink/10 cursor-pointer"
+                className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-white/75 text-ink px-3.5 py-2.5 sm:py-2 text-[11px] sm:text-xs font-extrabold border border-ink/10 cursor-pointer"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>{t.stats.resetStarter}</span>
+                <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">{t.stats.resetStarter}</span>
               </button>
             </div>
           </div>

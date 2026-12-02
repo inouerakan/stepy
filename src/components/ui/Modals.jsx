@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { X, ZoomIn } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { FOLDER_ICON_IDS, PASTEL_LIST } from '../../utils/theme';
 import { useStepy } from '../../store/stepyContext';
 import { FolderIcon } from './FolderIcon';
@@ -15,7 +16,7 @@ export function ModalShell({ open, onClose, title, maxWidth = 'max-w-md', childr
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
 
-  return (
+  const content = (
     <AnimatePresence>
       {open && (
         <motion.div
@@ -31,7 +32,7 @@ export function ModalShell({ open, onClose, title, maxWidth = 'max-w-md', childr
             exit={{ y: 30, opacity: 0, scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className={`w-full ${maxWidth} bg-surface rounded-t-[28px] sm:rounded-[28px] p-5 sm:p-6 shadow-2xl border border-ink/10 max-h-[90vh] overflow-y-auto`}
+            className={`w-full ${maxWidth} bg-surface rounded-t-[28px] sm:rounded-[28px] p-4 pb-6 sm:p-6 shadow-2xl border border-ink/10 max-h-[90dvh] overflow-y-auto`}
           >
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-extrabold text-ink">{title}</h3>
@@ -50,6 +51,9 @@ export function ModalShell({ open, onClose, title, maxWidth = 'max-w-md', childr
       )}
     </AnimatePresence>
   );
+
+  if (typeof document === 'undefined') return content;
+  return createPortal(content, document.body);
 }
 
 function FolderModalForm({ initialFolder, onClose, onSaved }) {
@@ -325,7 +329,7 @@ export function SetModal({ open, onClose, initialSet = null, defaultFolderId = n
 }
 
 export function ImageLightbox({ src, onClose }) {
-  return (
+  const content = (
     <AnimatePresence>
       {src && (
         <motion.div
@@ -364,4 +368,7 @@ export function ImageLightbox({ src, onClose }) {
       )}
     </AnimatePresence>
   );
+
+  if (typeof document === 'undefined') return content;
+  return createPortal(content, document.body);
 }

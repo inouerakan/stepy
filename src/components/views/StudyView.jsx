@@ -192,8 +192,8 @@ function StudySession({
   return (
     <div className="max-w-3xl mx-auto space-y-5">
       {/* Top Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-surface rounded-[26px] p-3.5 sm:px-5 border border-ink/10 shadow-2xs">
-        <div className="flex items-center gap-2.5 min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 bg-surface rounded-[26px] p-3.5 sm:px-5 border border-ink/10 shadow-2xs">
+        <div className="flex items-center gap-2.5 min-w-0 flex-1 sm:flex-initial">
           <button
             type="button"
             onClick={() => onBackToSet(activeSet.id)}
@@ -212,7 +212,7 @@ function StudySession({
         </div>
 
         {/* Mode Switcher Pills */}
-        <div className="flex items-center gap-1 bg-canvas-soft p-1 rounded-full">
+        <div className="order-3 sm:order-none w-full sm:w-auto grid grid-cols-3 sm:flex items-center gap-1 bg-canvas-soft p-1 rounded-full">
           {[
             { id: 'flip', label: t.study.flipMode },
             { id: 'quiz', label: t.study.quizMode, disabled: setCards.length < 2 },
@@ -223,7 +223,7 @@ function StudySession({
               type="button"
               disabled={m.disabled}
               onClick={() => onChangeMode(m.id)}
-              className={`px-3 py-1.5 rounded-full text-xs font-extrabold transition-colors disabled:opacity-40 cursor-pointer ${
+              className={`px-2 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold transition-colors disabled:opacity-40 cursor-pointer truncate ${
                 mode === m.id ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
               }`}
             >
@@ -232,7 +232,7 @@ function StudySession({
           ))}
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={() => setSwapSides((v) => !v)}

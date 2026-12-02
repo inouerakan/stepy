@@ -7,6 +7,7 @@ import {
   Plus,
   Sparkles,
   Trash2,
+  Upload,
   Volume2,
 } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -19,7 +20,7 @@ import { FolderIcon } from '../ui/FolderIcon';
 import { ImageLightbox } from '../ui/Modals';
 import { ProgressRing } from '../ui/PastelDecorations';
 
-export function SetDetailView({ setId, onBack, onAddCard, onEditCard, onStartStudy }) {
+export function SetDetailView({ setId, onBack, onAddCard, onEditCard, onStartStudy, onImportCards }) {
   const { t, sets, cards, folders, prefs, deleteCard } = useStepy();
   const [zoomSrc, setZoomSrc] = useState(null);
 
@@ -97,17 +98,17 @@ export function SetDetailView({ setId, onBack, onAddCard, onEditCard, onStartStu
         </div>
 
         {/* Action Pills */}
-        <div className="flex flex-wrap items-center gap-2.5 pt-1">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center gap-2 sm:gap-2.5 pt-1">
           <motion.button
             type="button"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
             disabled={setCards.length === 0}
             onClick={() => onStartStudy(setObj.id, 'flip')}
-            className="inline-flex items-center gap-2 rounded-full bg-ink text-white px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow-md disabled:opacity-40 cursor-pointer"
+            className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 rounded-full bg-ink text-white px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow-md disabled:opacity-40 cursor-pointer"
           >
-            <Play className="w-4 h-4 fill-current" />
-            <span>{t.setDetail.studyFlip}</span>
+            <Play className="w-4 h-4 fill-current shrink-0" />
+            <span className="truncate">{t.setDetail.studyFlip}</span>
           </motion.button>
 
           <motion.button
@@ -116,10 +117,10 @@ export function SetDetailView({ setId, onBack, onAddCard, onEditCard, onStartStu
             whileTap={{ scale: 0.96 }}
             disabled={setCards.length < 2}
             onClick={() => onStartStudy(setObj.id, 'quiz')}
-            className="inline-flex items-center gap-2 rounded-full bg-lime text-ink px-4 py-2.5 text-xs sm:text-sm font-extrabold border border-ink/10 disabled:opacity-40 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-lime text-ink px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-extrabold border border-ink/10 disabled:opacity-40 cursor-pointer min-w-0"
           >
-            <CheckCircle2 className="w-4 h-4" />
-            <span>{t.setDetail.yesNoQuiz}</span>
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span className="truncate">{t.setDetail.yesNoQuiz}</span>
           </motion.button>
 
           <motion.button
@@ -128,22 +129,35 @@ export function SetDetailView({ setId, onBack, onAddCard, onEditCard, onStartStu
             whileTap={{ scale: 0.96 }}
             disabled={setCards.length === 0}
             onClick={() => onStartStudy(setObj.id, 'recall')}
-            className="inline-flex items-center gap-2 rounded-full bg-white/85 text-ink px-4 py-2.5 text-xs sm:text-sm font-extrabold border border-ink/10 disabled:opacity-40 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/85 text-ink px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-extrabold border border-ink/10 disabled:opacity-40 cursor-pointer min-w-0"
           >
-            <Keyboard className="w-4 h-4" />
-            <span>{t.setDetail.typingRecall}</span>
+            <Keyboard className="w-4 h-4 shrink-0" />
+            <span className="truncate">{t.setDetail.typingRecall}</span>
           </motion.button>
 
-          <motion.button
-            type="button"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.96 }}
-            onClick={() => onAddCard(setObj.id)}
-            className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-blossom text-ink px-4 py-2.5 text-xs sm:text-sm font-extrabold border border-ink/10 cursor-pointer"
-          >
-            <Plus className="w-4 h-4 stroke-[2.5]" />
-            <span>{t.setDetail.addCard}</span>
-          </motion.button>
+          <div className="col-span-2 sm:col-span-1 sm:ml-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => onImportCards(setObj.id)}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/85 text-ink px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-extrabold border border-ink/10 cursor-pointer min-w-0"
+            >
+              <Upload className="w-4 h-4 shrink-0" />
+              <span className="truncate">{t.importSet.buttonCards}</span>
+            </motion.button>
+
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={() => onAddCard(setObj.id)}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-blossom text-ink px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-extrabold border border-ink/10 cursor-pointer min-w-0"
+            >
+              <Plus className="w-4 h-4 stroke-[2.5] shrink-0" />
+              <span className="truncate">{t.setDetail.addCard}</span>
+            </motion.button>
+          </div>
         </div>
       </motion.div>
 

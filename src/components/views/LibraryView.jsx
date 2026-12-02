@@ -1,4 +1,4 @@
-import { ArrowRight, Edit3, FolderPlus, Layers, Plus, Trash2 } from 'lucide-react';
+import { ArrowRight, Edit3, FolderPlus, Layers, Plus, Trash2, Upload } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useMemo } from 'react';
 import { useStepy } from '../../store/stepyContext';
@@ -14,6 +14,7 @@ export function LibraryView({
   onEditFolder,
   onNewSet,
   onEditSet,
+  onImportSet,
 }) {
   const { t, folders, sets, cards, deleteFolder, deleteSet, updateSet } = useStepy();
 
@@ -49,16 +50,32 @@ export function LibraryView({
           <p className="text-xs sm:text-sm font-medium text-ink-muted">{t.library.subtitle}</p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="grid grid-cols-3 sm:flex sm:flex-wrap sm:items-center gap-2 w-full sm:w-auto">
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.96 }}
+            onClick={() =>
+              onImportSet(
+                selectedFolderId !== 'all' && selectedFolderId !== 'uncategorized'
+                  ? selectedFolderId
+                  : null
+              )
+            }
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-lavender px-2.5 sm:px-4 py-2 text-[11px] sm:text-sm font-extrabold text-ink hover:brightness-95 cursor-pointer min-w-0"
+          >
+            <Upload className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            <span className="truncate">{t.importSet.button}</span>
+          </motion.button>
           <motion.button
             type="button"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
             onClick={onNewFolder}
-            className="inline-flex items-center gap-1.5 rounded-full bg-surface border border-ink/10 px-4 py-2 text-xs sm:text-sm font-bold text-ink hover:bg-canvas-soft cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-surface border border-ink/10 px-2.5 sm:px-4 py-2 text-[11px] sm:text-sm font-bold text-ink hover:bg-canvas-soft cursor-pointer min-w-0"
           >
-            <FolderPlus className="w-4 h-4" />
-            <span>{t.library.newFolder}</span>
+            <FolderPlus className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            <span className="truncate">{t.library.newFolder}</span>
           </motion.button>
           <motion.button
             type="button"
@@ -71,10 +88,10 @@ export function LibraryView({
                   : null
               )
             }
-            className="inline-flex items-center gap-1.5 rounded-full bg-ink text-white px-4 py-2 text-xs sm:text-sm font-bold hover:opacity-90 cursor-pointer shadow-xs"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-ink text-white px-2.5 sm:px-4 py-2 text-[11px] sm:text-sm font-bold hover:opacity-90 cursor-pointer shadow-xs min-w-0"
           >
-            <Plus className="w-4 h-4" />
-            <span>{t.library.newSet}</span>
+            <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            <span className="truncate">{t.library.newSet}</span>
           </motion.button>
         </div>
       </div>

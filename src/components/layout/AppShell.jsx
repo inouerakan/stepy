@@ -8,6 +8,7 @@ import {
   Layers,
   Plus,
   Search,
+  Sparkles,
   SquarePlus,
   X,
 } from 'lucide-react';
@@ -325,6 +326,16 @@ export function AppShell({
                   onClick={() => {
                     setQuickAddOpen(false);
                     onQuickAction('new-folder');
+                  }}
+                />
+                <QuickActionRow
+                  icon={Sparkles}
+                  badgeColor="bg-lavender"
+                  title={t.importSet.quickTitle}
+                  desc={t.importSet.quickDesc}
+                  onClick={() => {
+                    setQuickAddOpen(false);
+                    onQuickAction('import-set');
                   }}
                 />
                 <QuickActionRow

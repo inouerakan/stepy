@@ -256,11 +256,11 @@ export function RichCardEditor({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
           <select
             value={effectiveSetId}
             onChange={(e) => setTargetSetId(e.target.value)}
-            className="rounded-full bg-canvas-soft px-4 py-2 text-xs sm:text-sm font-bold text-ink outline-none"
+            className="w-full sm:w-auto max-w-full rounded-full bg-canvas-soft px-4 py-2 text-xs sm:text-sm font-bold text-ink outline-none"
           >
             {sets.map((s) => (
               <option key={s.id} value={s.id}>
@@ -273,7 +273,7 @@ export function RichCardEditor({
             <button
               type="button"
               onClick={() => saveCard(true)}
-              className="rounded-full bg-butter text-ink px-4 py-2 text-xs sm:text-sm font-extrabold hover:brightness-95 transition-all cursor-pointer"
+              className="flex-1 sm:flex-initial rounded-full bg-butter text-ink px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-extrabold hover:brightness-95 transition-all cursor-pointer truncate"
             >
               {t.editor.saveAndNext}
             </button>
@@ -282,7 +282,7 @@ export function RichCardEditor({
           <button
             type="button"
             onClick={() => saveCard(false)}
-            className="rounded-full bg-ink text-white px-5 py-2 text-xs sm:text-sm font-extrabold hover:opacity-90 transition-opacity cursor-pointer"
+            className="flex-1 sm:flex-initial rounded-full bg-ink text-white px-4 sm:px-5 py-2 text-xs sm:text-sm font-extrabold hover:opacity-90 transition-opacity cursor-pointer truncate"
           >
             {t.editor.saveCard}
           </button>

@@ -291,6 +291,51 @@ export function StepyProvider({ children }) {
     [hydrate]
   );
 
+  const importFlashcardSet = useCallback(
+    async ({ mode = 'new', targetSetId = null, newSetMeta = {}, parsedCards = [] }) => {
+      if (!parsedCards.length) return null;
+      let resolvedSetId = targetSetId;
+      let resolvedSet = sets.find((s) => s.id === targetSetId) || null;
+
+      if (mode === 'new' || !resolvedSet) {
+        resolvedSet = await createSet({
+          title: newSetMeta.title || 'Imported Flashcard Set',
+          description: newSetMeta.description || '',
+          color: newSetMeta.color || 'sky',
+          folderId: newSetMeta.folderId || null,
+          difficultyTag: newSetMeta.difficultyTag || 'Imported',
+        });
+        resolvedSetId = resolvedSet.id;
+      }
+
+      const now = Date.now();
+      const existingCount = cards.filter((c) => c.setId === resolvedSetId).length;
+      const newRecords = parsedCards.map((c, idx) => ({
+        id: `card-${now}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+        setId: resolvedSetId,
+        frontHtml: c.frontHtml,
+        backHtml: c.backHtml,
+        hintHtml: c.hintHtml || '',
+        status: 'new',
+        ease: 2.5,
+        interval: 0,
+        repetitions: 0,
+        dueAt: now,
+        lastReviewedAt: null,
+        order: existingCount + idx,
+      }));
+
+      setCards((prev) => [...prev, ...newRecords]);
+      await Promise.all(newRecords.map((rec) => putRecord('cards', rec)));
+      if (mode === 'existing' && resolvedSet) {
+        await updateSet(resolvedSetId, {});
+      }
+      await bumpTodayActivity({ createdCount: newRecords.length });
+      return { set: resolvedSet, count: newRecords.length };
+    },
+    [bumpTodayActivity, cards, createSet, sets, updateSet]
+  );
+
   const restoreStarter = useCallback(async () => {
     await restoreStarterDecks();
     await hydrate();
@@ -335,6 +380,7 @@ export function StepyProvider({ children }) {
     uploadImage,
     exportBackup,
     importBackup,
+    importFlashcardSet,
     restoreStarter,
   };
 
