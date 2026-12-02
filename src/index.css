@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif-accent: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #FAF8F2;
+  --color-canvas-soft: #F3EFE6;
+  --color-surface: #FFFFFF;
+  --color-ink: #111111;
+  --color-ink-muted: #5C5B57;
+
+  --color-butter: #F6D96B;
+  --color-amber: #FFC55C;
+  --color-lavender: #B5ACF8;
+  --color-lavender-soft: #D7D2FC;
+  --color-blossom: #F6BBE0;
+  --color-magenta-soft: #F9A8EC;
+  --color-sky: #A9CEFA;
+  --color-periwinkle: #B4CCF8;
+  --color-sage: #9FB472;
+  --color-lime: #B9F37E;
+  --color-peach: #F6D3B8;
+  --color-coral: #FF9255;
+  --color-mint: #BCEBE4;
+  --color-rose: #E8C6C8;
+}
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(17, 17, 17, 0.14) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(17, 17, 17, 0.14);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(17, 17, 17, 0.28);
+  }
+
+  *::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+}
+
+/* 3D Flip Utilities for Flashcards */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Editorial serif italic accent inspired by reference 1 */
+.font-editorial {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+}
+
+/* Rich Card Content & TipTap Prose */
+.stepy-rich-content {
+  word-break: break-word;
+  line-height: 1.6;
+}
+
+.stepy-rich-content p {
+  margin-bottom: 0.45rem;
+}
+
+.stepy-rich-content p:last-child {
+  margin-bottom: 0;
+}
+
+.stepy-rich-content ul {
+  list-style-type: disc;
+  padding-left: 1.35rem;
+  margin-bottom: 0.5rem;
+  text-align: left;
+}
+
+.stepy-rich-content ol {
+  list-style-type: decimal;
+  padding-left: 1.35rem;
+  margin-bottom: 0.5rem;
+  text-align: left;
+}
+
+.stepy-rich-content li {
+  margin-bottom: 0.2rem;
+}
+
+.stepy-rich-content code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: rgba(17, 17, 17, 0.08);
+  padding: 0.12rem 0.38rem;
+  border-radius: 0.4rem;
+}
+
+.dark-card-surface .stepy-rich-content code {
+  background: rgba(255, 255, 255, 0.14);
+  color: #F6D96B;
+}
+
+.stepy-rich-content pre {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: #141416;
+  color: #F7F5EE;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+  text-align: left;
+}
+
+.stepy-rich-content pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.stepy-rich-content img {
+  max-width: 100%;
+  max-height: 240px;
+  border-radius: 1rem;
+  object-fit: contain;
+  margin: 0.5rem auto;
+  display: block;
+  box-shadow: 0 6px 20px rgba(17, 17, 17, 0.08);
+}
+
+.stepy-rich-content mark {
+  border-radius: 0.28rem;
+  padding: 0.05rem 0.22rem;
+}
+
+.stepy-rich-content sub {
+  font-size: 0.75em;
+  vertical-align: sub;
+}
+
+.stepy-rich-content sup {
+  font-size: 0.75em;
+  vertical-align: super;
+}
+
+/* Cloze deletion chip */
+.cloze-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 9999px;
+  background: #111111;
+  color: #F6D96B;
+  font-weight: 700;
+  font-size: 0.9em;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.cloze-chip.revealed {
+  background: #B9F37E;
+  color: #111111;
+}
+
+.dark-card-surface .cloze-chip {
+  background: #F6D96B;
+  color: #111111;
+}
+
+/* TipTap Placeholder */
+.tiptap p.is-editor-empty:first-child::before {
+  color: #9A9891;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.dark-card-surface .tiptap p.is-editor-empty:first-child::before {
+  color: #7D7C78;
+}
+
+/* Hide scrollbars where horizontal pill scrolling is used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
